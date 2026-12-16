@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanjiHUT - Orders</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="design.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="home.html" class="logo">Wanji<span>Hut</span></a>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="order.html" class="active">Orders</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="order-section">
+
+    <div class="order-intro">
+      <p class="hero-tag">Fresh from the oven</p>
+      <h1>Build your order,<br><em>we bake it with love!</em></h1>
+    </div>
+
+    <div class="order-grid">
+
+    <!---------PIZZA MENU---------->
+      <div class="menu">
+        <h2>Our pizzas</h2>
+        <p class="menu-note">Pick one of our pizzas, or customize your own on the right. You can only do one of the two.</p>
+        <div class="menu-grid">
+
+        <article class="pizza-card" data-name="Pepperoni" data-sauce="Tomato" data-meats="Pepperoni" data-nonmeats="">
+          <img src="images/pepperoni.jpg" alt="Pepperoni pizza">
+          <div class="pizza-info">
+            <h3>Pepperoni</h3>
+            <p class="desc"></p>
+            <span class="from"></span>
+            <div class="card-actions">
+              <select class="card-size" aria-label="Size"></select>
+              <button type="button" class="pick-btn">Choose</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pizza-card" data-name="BBQ Chicken" data-sauce="BBQ" data-meats="Grilled chicken" data-nonmeats="Onion">
+          <img src="images/chicken.jpg" alt="BBQ chicken pizza">
+          <div class="pizza-info">
+            <h3>BBQ Chicken</h3>
+            <p class="desc"></p>
+            <span class="from"></span>
+            <div class="card-actions">
+              <select class="card-size" aria-label="Size"></select>
+              <button type="button" class="pick-btn">Choose</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pizza-card" data-name="Meat Lover" data-sauce="Tomato" data-meats="Beef,Bacon,Italian sausage,Pepperoni" data-nonmeats="">
+          <img src="images/meat.jpg" alt="Meat lover pizza">
+          <div class="pizza-info">
+            <h3>Meat Lover</h3>
+            <p class="desc"></p>
+            <span class="from"></span>
+            <div class="card-actions">
+              <select class="card-size" aria-label="Size"></select>
+              <button type="button" class="pick-btn">Choose</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pizza-card" data-name="Hawaiian" data-sauce="Tomato" data-meats="Bacon" data-nonmeats="Pineapple">
+          <img src="images/hawaiian.webp" alt="Hawaiian pizza">
+          <div class="pizza-info">
+            <h3>Hawaiian</h3>
+            <p class="desc"></p>
+            <span class="from"></span>
+            <div class="card-actions">
+              <select class="card-size" aria-label="Size"></select>
+              <button type="button" class="pick-btn">Choose</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pizza-card" data-name="Veggie Garden" data-sauce="Tomato" data-meats="" data-nonmeats="Mushroom,Green bell pepper,Black olives,Spinach leaves">
+          <img src="images/veggie.jpg" alt="Veggie pizza">
+          <div class="pizza-info">
+            <h3>Veggie Garden</h3>
+            <p class="desc"></p>
+            <span class="from"></span>
+            <div class="card-actions">
+              <select class="card-size" aria-label="Size"></select>
+              <button type="button" class="pick-btn">Choose</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pizza-card" data-name="Mushroom Alfredo" data-sauce="Creamy alfredo" data-meats="" data-nonmeats="Mushroom,Spinach leaves">
+          <img src="images/mushroom.jpg" alt="Mushroom alfredo pizza">
+          <div class="pizza-info">
+            <h3>Mushroom Alfredo</h3>
+            <p class="desc"></p>
+            <span class="from"></span>
+            <div class="card-actions">
+              <select class="card-size" aria-label="Size"></select>
+              <button type="button" class="pick-btn">Choose</button>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+
+      <!----- to customize your order ----->
+      <main class="order-page" id="orderForm">
+
+    <section class="card details" aria-label="Your details">
+      <label class="row"><span>Name <b class="req">*</b></span>
+        <input id="name" type="text" autocomplete="name"></label>
+      <label class="row"><span>Number <b class="req">*</b></span>
+        <input id="number" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <label class="row"><span>Address <b class="req">*</b></span>
+        <input id="address" type="text" autocomplete="street-address"></label>
+      <label class="row"><span>Date <b class="req">*</b></span>
+        <input id="date" type="date"></label>
+    </section>
+
+    <button type="button" class="step-btn" id="pizzaBtn">Customize an order<small>Not done yet</small></button>
+    <button type="button" class="step-btn" id="sideBtn">Pick a side :)<small>Optional</small></button>
+    <button type="button" class="link-btn" id="clearBtn" hidden>Clear my pizza choice</button>
+
+    <section class="card summary" id="summaryCard" aria-label="Order summary" hidden>
+      <h2>Order summary</h2>
+      <div id="summaryBody"></div>
+    </section>
+
+    <button type="button" class="step-btn checkout" id="checkoutBtn">Check out<small>Choose or customize a pizza first</small></button>
+    <p id="message" role="status"></p>
+      </main>
+
+    </div>
+  </section>
+
+  <dialog id="pizzaDialog" aria-labelledby="pizzaTitle">
+    <form novalidate>
+      <h2 id="pizzaTitle">Customize your pizza</h2>
+      <p class="muted">You can only choose sauces and toppings that are used in our menu pizzas.</p>
+      <div id="pizzaFields"></div>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" data-close>Cancel</button>
+        <button class="primary">Done!</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="sideDialog" aria-labelledby="sideTitle">
+    <form novalidate>
+      <h2 id="sideTitle">Pick a side</h2>
+      <div id="sideFields"></div>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" data-close>Cancel</button>
+        <button class="primary">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="payDialog" aria-labelledby="payTitle">
+    <form novalidate>
+      <h2 id="payTitle">Payment method</h2>
+      <div class="choices" id="payMethods"></div>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" data-close>Back</button>
+        <button class="primary">Next</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="infoDialog" aria-labelledby="infoTitle">
+    <form novalidate autocomplete="off">
+      <h2 id="infoTitle">Payment details</h2>
+      <div class="details" id="infoFields"></div>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="infoBack">Back</button>
+        <button class="primary">Place order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="receiptDialog" class="receipt" aria-labelledby="receiptTitle">
+    <h2 id="receiptTitle">WanjiHut</h2>
+    <p class="center">Order receipt (preview)<br><span id="stamp"></span></p>
+    <dl id="receiptInfo"></dl>
+    <div class="summary" id="receiptBody"></div>
+    <p class="center">Prices are VAT exclusive.<br>Not an official receipt. No payment was taken and this order has not been sent.</p>
+    <div class="actions">
+      <button type="button" data-close>Cancel</button>
+      <button type="button" class="primary" id="confirmBtn">Confirm</button>
+    </div>
+  </dialog>
+
+  <script src="order.js"></script>
+</body>
+</html>

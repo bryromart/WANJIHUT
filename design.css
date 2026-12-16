@@ -1,0 +1,1021 @@
+:root {
+  --bg: #141414;
+  --header-bg: #1a0d08;
+  --red: #c0392b;
+  --salmon: #e3866c;
+  --text: #f4ece8;
+  --body-text: #e3a69a;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", Helvetica, Arial, sans-serif;
+}
+
+/* =========== Base =========== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========== Buttons =========== */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 3px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  transition: background-color 0.2s, color 0.2s;
+}
+.btn-red:active {
+  opacity: 0.8;
+}
+.btn-red {
+  background-color: var(--red);
+}
+
+.btn-red:hover {
+  background-color: #a52e22;
+}
+
+.btn-outline {
+  border: 1px solid #fff;
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background-color: #fff;
+  color: #000;
+}
+.btn-outline:active {
+  opacity: 0.8;
+}
+/* =========== Header og Navibar =========== */
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;   /* logo | links | button */
+  align-items: center;
+  height: 68px;
+  padding: 0 8vw;
+  background-color: var(--header-bg);
+}
+
+.logo {
+  justify-self: start;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--salmon);
+  font-style: italic;
+}
+
+.navbar ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 32px;
+ transition: border-bottom-color 0.15s;
+}
+.navbar a.order:active {
+  opacity: 0.5;
+}
+.navbar a.about:active {
+  opacity: 0.5;
+}
+.navbar a.contact:active {
+  opacity: 0.5;
+}
+.navbar a {
+  display: block;
+  padding: 8px 0;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar a:hover {
+  border-bottom-color: var(--red);
+  transition: border-bottom-color 0.15s;
+}
+.navbar a.active {
+  border-bottom-color: var(--red);
+}
+
+.header-btn {
+  justify-self: end;
+  padding: 11px 22px;
+}
+
+/* =========== Hero Section =========== */
+.hero {
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  background:
+    linear-gradient(rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.88)),
+    url("images/pizza img.jpg") center / cover no-repeat;
+  background:
+    linear-gradient(rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.88)),
+    url("pizza.webp") center 65% / cover no-repeat;
+}
+
+.hero h1 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  line-height: 1.1;
+  color: #fff;
+}
+
+.hero h1 em {
+  color: var(--salmon);
+}
+
+.hero-tag {
+  margin: 0 0 22px;
+  font-size: 0.9rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--salmon);
+}
+
+.hero-text {
+  font-family: var(--serif);
+  max-width: 600px;
+  margin: 0 0 36px;
+  color: #fff;
+}
+
+/* =========== About section =========== */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  padding: 90px 8vw;
+  background-color: var(--bg);
+}
+
+.about-text h2 {
+  margin: 0 0 28px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 3rem;
+  color: #fff;
+}
+
+.about-text p {
+  margin: 0 0 24px;
+  max-width: 560px;
+  color: var(--body-text);
+}
+
+.about-text .btn {
+  margin-top: 16px;
+}
+
+.about-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* =========== about, order, contact =========== */
+.page {
+  padding: 60px 8vw;
+  min-height: 60vh;
+}
+
+/* =========== PARA SA CELLPHONE USERS NI GUYS HA =========== */
+@media (max-width: 800px) {
+  .site-header {
+    grid-template-columns: 1fr;
+    height: auto;
+    padding: 16px 6vw;
+    row-gap: 12px;
+    justify-items: center;
+  }
+
+  .logo,
+  .header-btn {
+    justify-self: center;
+  }
+
+  .navbar ul {
+    gap: 18px;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 60px 6vw;
+  }
+}
+
+
+
+
+
+
+
+
+/*==========================ORDER's PAGE CSS==========================*/
+/* order.css - styles only for order.html.
+   The header, fonts and dark background come from design.css. */
+
+:root {
+  --card: #22120c;
+  --line: #4a2e24;
+  --green: #1f7a45;
+  --error: #ff8f80;
+  --muted: #c9b5ad;
+
+  /* same fonts as the home page */
+  --serif: Gelasio, Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+}
+
+/* =========== Order section: photo background =========== */
+.order-section {
+  padding: 60px 8vw 80px;
+  background:
+    linear-gradient(rgba(10, 10, 10, 0.78), rgba(10, 10, 10, 0.92)),
+    url("images/pizza img.jpg") center / cover no-repeat fixed;
+}
+
+.order-intro {
+  margin-bottom: 40px;
+}
+
+.order-intro h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.1;
+  color: #fff;
+}
+
+.order-intro h1 em {
+  color: var(--salmon);
+}
+
+/* =========== Two columns: menu left, order panel right =========== */
+.order-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.menu h2 {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 2rem;
+  color: #fff;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+/* =========== One pizza card =========== */
+.pizza-card {
+  overflow: hidden;
+  background: rgba(34, 18, 12, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.pizza-card img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background: #2a1a14;          /* shows if the image is missing */
+}
+
+.pizza-info {
+  padding: 12px 14px 16px;
+}
+
+.pizza-info h3 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--salmon);
+}
+
+.pizza-info p {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.from {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* =========== Order panel (right side) =========== */
+.order-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* =========== Cards and form fields =========== */
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  padding: 16px;
+}
+
+.details {
+  display: grid;
+  gap: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.req {
+  color: var(--error);
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+select {
+  width: auto;
+}
+
+input.bad {
+  border: 2px solid var(--error);
+}
+
+:focus-visible {
+  outline: 3px solid var(--salmon);
+  outline-offset: 3px;
+}
+
+/*=========== Big step buttons (turn green when done) ===========*/
+.step-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--red);
+  color: #fff;
+  font: 700 1.1rem var(--sans);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.step-btn small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.step-btn.done {
+  background: var(--green);
+}
+
+.step-btn:hover {
+  transform: scale(1.04);
+}
+
+.checkout {
+  width: auto;
+  min-width: 190px;
+  align-self: flex-end;
+}
+
+#message {
+  margin: 0;
+  min-height: 1.5em;
+  text-align: right;
+  font-weight: 500;
+  color: var(--error);
+}
+
+/*=========== Pop-ups (dialogs) ===========*/
+dialog {
+  width: min(480px, calc(100% - 32px));
+  max-height: 85vh;
+  padding: 18px;
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+fieldset {
+  margin: 12px 0 0;
+  padding: 8px 0 0;
+  min-width: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+legend {
+  padding-right: 8px;
+  font-weight: 700;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choices label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.choices label:has(:checked) {
+  border-color: var(--salmon);
+  box-shadow: inset 0 0 0 1px var(--salmon);
+}
+
+.price {
+  color: var(--salmon);
+}
+
+.error {
+  margin: 10px 0 0;
+  color: var(--error);
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.actions button {
+  padding: 9px 18px;
+  font: 500 0.9rem var(--sans);
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.actions .primary {
+  background: var(--salmon);
+  border-color: var(--salmon);
+  color: #1a0d08;
+  font-weight: 700;
+}
+
+.stack {
+  display: grid;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/*=========== Order summary / receipt lines ===========*/
+.summary h3 {
+  margin: 0 0 2px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--salmon);
+}
+
+.group {
+  padding: 10px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.total {
+  margin-top: 8px;
+  padding-top: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-top: 2px solid var(--text);
+}
+
+/*=========== The receipt is white like paper ===========*/
+.receipt {
+  --card: #fff;
+  --text: #1c0e09;
+  --muted: #6b5a53;
+  --line: #c9b8b0;
+  --salmon: #a8321f;
+  width: min(380px, calc(100% - 32px));
+}
+
+.receipt .primary {
+  color: #fff;
+}
+
+.center {
+  text-align: center;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 4px 10px;
+  overflow-wrap: anywhere;
+}
+
+dt {
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .order-section {
+    padding: 40px 6vw 60px;
+  }
+
+  .order-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========== Menu pizza choosing and locking =========== */
+.menu-note {
+  margin: -8px 0 18px;
+  color: var(--muted);
+}
+
+.card-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.card-size {
+  width: 100%;
+}
+
+.pick-btn {
+  padding: 9px 10px;
+  font: 700 0.8rem var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background: var(--red);
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.pizza-card.selected {
+  border-color: var(--salmon);
+  box-shadow: 0 0 0 2px var(--salmon);
+}
+
+.pizza-card.selected .pick-btn {
+  background: var(--green);
+}
+
+.pizza-card.locked {
+  opacity: 0.45;
+}
+
+.pick-btn:disabled,
+.card-size:disabled,
+.step-btn:disabled {
+  cursor: not-allowed;
+}
+
+.step-btn:disabled {
+  opacity: 0.45;
+  transform: none;
+}
+
+.link-btn {
+  align-self: flex-start;
+  padding: 0;
+  font: 500 0.9rem var(--sans);
+  color: var(--salmon);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+
+
+
+
+
+/* ============================ About section CSS ============================ */
+:root {
+  --card: #22120c;
+  --line: #4a2e24;
+
+  /* same fonts as the home page */
+  --serif: Gelasio, Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Hero: same .hero look as the home page, different photo ---------- */
+.about-hero {
+  background:
+    linear-gradient(rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.88)),
+    url("pizza_img.jpg") center / cover no-repeat;
+}
+
+/* ---------- Headings used in the sections below ---------- */
+.story h2,
+.different h2,
+.promise h2,
+.cta h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 2.6rem;
+  color: #fff;
+}
+
+.story p,
+.promise p,
+.cta p {
+  margin: 0 0 20px;
+  color: var(--body-text);
+}
+
+/* ---------- Our Story: photo left, text right ---------- */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+  padding: 90px 8vw;
+}
+
+.story img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* ---------- What Makes Us Different: three cards ---------- */
+.different {
+  padding: 0 8vw 90px;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  text-align: left;
+}
+
+.feature {
+  padding: 28px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
+  border-radius: 4px;
+}
+
+.feature h3 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--salmon);
+}
+
+.feature p {
+  margin: 0;
+  color: var(--body-text);
+}
+
+/* ---------- Our Promise ---------- */
+.promise {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 8vw 90px;
+  text-align: center;
+}
+
+.promise p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* ---------- Call to action band with photo ---------- */
+.cta {
+  padding: 100px 8vw;
+  text-align: center;
+  background:
+    linear-gradient(rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.88)),
+    url("pizza_img_1.jpg") center / cover no-repeat;
+}
+
+.cta p {
+  margin-bottom: 30px;
+  color: #fff;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .story {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 60px 6vw;
+  }
+
+  .story img {
+    height: 260px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .different,
+  .promise {
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+}
+
+
+
+
+
+
+/*======================== CONTACT PAGE CSS ========================*/
+:root {
+  --card: #22120c;
+  --line: #4a2e24;
+  --error: #ff8f80;
+  --green: #1f7a45;
+
+  /* same fonts as the other pages */
+  --serif: Gelasio, Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+}
+
+/* =============== BG PHOTO 1 =============== */
+.contact-hero {
+  min-height: 460px;
+  background:
+    linear-gradient(rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.88)),
+    url("images/pizza img.jpg") center / cover no-repeat;
+}
+
+/* =============== Headings in the sections below =============== */
+.info h2,
+.form-box h2,
+.faq h2,
+.cta h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 2.2rem;
+  color: #fff;
+}
+
+/* =============== Two columns: details left, form right =============== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 50px;
+  align-items: start;
+  padding: 90px 8vw;
+}
+
+/* =============== Contact detail cards =============== */
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  border-radius: 4px;
+}
+
+.icon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  background: var(--bg);
+  border-radius: 50%;
+}
+
+.info-card h3 {
+  margin: 0 0 2px;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--salmon);
+}
+
+.info-card p {
+  margin: 0;
+  color: var(--body-text);
+}
+
+/* =============== Message form =============== */
+.form-box {
+  padding: 30px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 4px;
+}
+
+.form-box form {
+  display: grid;
+  gap: 16px;
+}
+
+.form-box label {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.form-box textarea {
+  resize: vertical;
+}
+
+.form-box input:focus,
+.form-box select:focus,
+.form-box textarea:focus {
+  outline: 2px solid var(--salmon);
+  outline-offset: 1px;
+}
+
+.form-box .btn {
+  justify-self: start;
+  border: 0;
+  cursor: pointer;
+}
+
+.thanks {
+  margin: 0;
+  color: #6fd39a;
+  font-weight: 500;
+}
+
+/* =============== Quick questions =============== */
+.faq {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 8vw 90px;
+}
+
+.faq h2 {
+  text-align: center;
+}
+
+.faq details {
+  margin-bottom: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.faq summary {
+  padding: 16px 20px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.faq details[open] summary {
+  color: var(--salmon);
+}
+
+.faq details p {
+  margin: 0;
+  padding: 0 20px 18px;
+  color: var(--body-text);
+}
+
+/* =============== BG PHOTO =============== */
+.cta {
+  padding: 100px 8vw;
+  text-align: center;
+  background:
+    linear-gradient(rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.88)),
+    url("pizza.webp") center / cover no-repeat;
+}
+
+.cta h2 {
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+/* =============== Mobile ===============*/
+@media (max-width: 800px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 60px 6vw;
+  }
+
+  .form-box {
+    padding: 22px;
+  }
+
+  .faq {
+    padding: 0 6vw 60px;
+  }
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanjiHUT - Contact</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/croppedlogo.png">
+  <link rel="stylesheet" href="design.css">
+</head>
+<body>
+
+  <!-- HEADER (same block as the other pages, "active" is on Contact) -->
+  <header class="site-header">
+    <a href="home.html" class="logo">Wanji<span>Hut</span></a>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="order.html">Orders</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- BANNER -->
+  <section class="hero contact-hero">
+    <h1>We'd love to hear<br><em>from you.</em></h1>
+    <p class="hero-tag">Get in touch</p>
+    <p class="hero-text">
+      Questions, feedback or a big order for a party? Send us a message and
+      we'll get back to you as soon as we can.
+    </p>
+    <a href="#message-form" class="btn btn-red">Send a Message</a>
+  </section>
+
+  <!-- TWO COLUMNS: details on the left, form on the right -->
+  <section class="contact-grid">
+
+    <!-- LEFT: contact details (replace the placeholder text with your real details) -->
+    <div class="info">
+      <h2>Contact details</h2>
+
+      <article class="info-card">
+        <span class="icon">&#128222;</span>
+        <div>
+          <h3>Phone</h3>
+          <p>+63 900 000 0000</p>
+        </div>
+      </article>
+
+      <article class="info-card">
+        <span class="icon">&#9993;</span>
+        <div>
+          <h3>Email</h3>
+          <p>hello@wanjipizzahut.com</p>
+        </div>
+      </article>
+
+      <article class="info-card">
+        <span class="icon">&#128205;</span>
+        <div>
+          <h3>Address</h3>
+          <p>Your street address, City</p>
+        </div>
+      </article>
+
+      <article class="info-card">
+        <span class="icon">&#128339;</span>
+        <div>
+          <h3>Opening hours</h3>
+          <p>Every day, 10:00 AM to 10:00 PM</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- RIGHT: message form (demo only, nothing is sent) -->
+    <div class="form-box" id="message-form">
+      <h2>Send us a message</h2>
+
+      <form onsubmit="event.preventDefault(); this.reset(); document.getElementById('thanks').hidden = false;">
+        <label>Name
+          <input type="text" name="name" required>
+        </label>
+
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+
+        <label>Subject
+          <select name="subject">
+            <option>Order concern</option>
+            <option>Feedback</option>
+            <option>Party or bulk order</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label>Message
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-red">Send Message</button>
+        <p id="thanks" class="thanks" role="status" hidden>Thanks! We got your message (demo only, nothing was sent).</p>
+      </form>
+    </div>
+
+  </section>
+
+  <!-- QUICK QUESTIONS -->
+  <section class="faq">
+    <h2>Quick questions</h2>
+
+    <details>
+      <summary>How long does delivery take?</summary>
+      <p>Most orders arrive within 30 to 45 minutes, depending on your location and how busy we are.</p>
+    </details>
+
+    <details>
+      <summary>What payment methods do you accept?</summary>
+      <p>GCash, Maya, GoTyme, MariBank, credit card and cash on delivery.</p>
+    </details>
+
+    <details>
+      <summary>Can I change my order after placing it?</summary>
+      <p>Call us as soon as possible. If your pizza is not in the oven yet, we can change it.</p>
+    </details>
+
+    <details>
+      <summary>Do you take bulk or party orders?</summary>
+      <p>Yes! Choose "Party or bulk order" in the form above and tell us the date and number of guests.</p>
+    </details>
+  </section>
+
+  <!-- CALL TO ACTION: photo band -->
+  <section class="cta">
+    <h2>Hungry? Your next favorite pizza is one click away.</h2>
+    <a href="order.html" class="btn btn-red">Order Now</a>
+  </section>
+
+</body>
+</html>
